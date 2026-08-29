@@ -15,7 +15,7 @@ export async function joinWaitlist(formData: FormData) {
   try {
     const { data, error } = await resend.emails.send({
       from: "Waitlist <onboarding@resend.dev>",
-      to: "aftabshaikh23@gmail.com", // REPLACE WITH YOUR RESEND SIGNUP EMAIL
+      to: process.env.ADMIN_EMAIL as string,
       subject: "New Blockdive Pro Waitlist Signup",
       html: `<p>You have a new waitlist signup: <strong>${email}</strong></p>`,
     });
