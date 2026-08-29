@@ -28,25 +28,29 @@ export default function Home() {
   useEffect(() => {
     async function fetchRWAData() {
       try {
-        // Fetching on the client bypasses Vercel's 2MB server cache limit
         const res = await fetch("https://yields.llama.fi/pools");
         if (!res.ok) throw new Error("Failed to fetch data");
         
         const data = await res.json();
 
-        const targetProtocols = [
-          "Ondo", 
-          "BlackRock", 
-          "Franklin Templeton", 
-          "Securitize", 
-          "Hashnote", 
-          "OpenEden",
-          "Maple"
+        // Use lowercase keywords for flexible matching against DefiLlama's IDs
+        const targetKeywords = [
+          "ondo", 
+          "blackrock", 
+          "franklin", 
+          "securitize", 
+          "hashnote", 
+          "openeden",
+          "maple",
+          "backed" 
         ];
 
-        // Filter and sort the massive payload in the browser
+        // Filter by checking if the lowercase project name contains our keywords
         const rwaPools: Pool[] = data.data
-          .filter((pool: Pool) => targetProtocols.includes(pool.project))
+          .filter((pool: Pool) => {
+            const projectName = pool.project.toLowerCase();
+            return targetKeywords.some((keyword) => projectName.includes(keyword));
+          })
           .sort((a: Pool, b: Pool) => b.tvlUsd - a.tvlUsd)
           .slice(0, 15);
 
@@ -69,7 +73,6 @@ export default function Home() {
 
   return (
     <main className="container mx-auto py-12 px-4 max-w-5xl">
-      {/* Hero Section */}
       <div className="mb-10 text-center space-y-4">
         <h1 className="text-4xl font-bold tracking-tight">The Front Page of Tokenized Treasuries</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -77,7 +80,6 @@ export default function Home() {
         </p>
       </div>
 
-      {/* Data Table */}
       <Card>
         <CardHeader>
           <CardTitle>Global RWA Leaderboard</CardTitle>
@@ -85,9 +87,12 @@ export default function Home() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            // Simple loading state while the browser downloads the API data
             <div className="py-10 text-center text-muted-foreground animate-pulse">
               Syncing live on-chain data from DefiLlama...
+            </div>
+          ) : pools.length === 0 ? (
+            <div className="py-10 text-center text-muted-foreground">
+              No RWA data found. Please check API connection.
             </div>
           ) : (
             <Table>
@@ -108,7 +113,8 @@ export default function Home() {
                         {pool.symbol}
                       </Badge>
                     </TableCell>
-                    <TableCell className="capitalize">{pool.project}</TableCell>
+                    {/* Clean up the DefiLlama ID strings (e.g., franklin-templeton -> franklin templeton) */}
+                    <TableCell className="capitalize">{pool.project.replace(/-/g, " ")}</TableCell>
                     <TableCell className="capitalize">{pool.chain}</TableCell>
                     <TableCell className="text-right font-mono">
                       {formatCurrency(pool.tvlUsd)}
@@ -124,7 +130,6 @@ export default function Home() {
         </CardContent>
       </Card>
       
-      {/* Painted Door Waitlist Prompt */}
       <div className="mt-16 text-center bg-muted/50 rounded-lg p-8 border">
         <h3 className="text-2xl font-semibold mb-2">Need Institutional-Grade Data?</h3>
         <p className="text-muted-foreground mb-6">
