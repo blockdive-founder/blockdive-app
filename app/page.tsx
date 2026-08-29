@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { joinWaitlist } from "./actions";
 
 interface Pool {
   pool: string;
@@ -24,6 +25,7 @@ interface Pool {
 export default function Home() {
   const [pools, setPools] = useState<Pool[]>([]);
   const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
   useEffect(() => {
     async function fetchRWAData() {
@@ -71,6 +73,15 @@ export default function Home() {
     return `$${value.toLocaleString()}`;
   };
 
+  const handleWaitlistSubmit = async (formData: FormData) => {
+    const result = await joinWaitlist(formData);
+    if (result?.success) {
+      setStatus("success");
+    } else {
+      setStatus("error");
+    }
+  };
+
   return (
     <main className="container mx-auto py-12 px-4 max-w-5xl">
       <div className="mb-10 text-center space-y-4">
@@ -113,7 +124,6 @@ export default function Home() {
                         {pool.symbol}
                       </Badge>
                     </TableCell>
-                    {/* Clean up the DefiLlama ID strings (e.g., franklin-templeton -> franklin templeton) */}
                     <TableCell className="capitalize">{pool.project.replace(/-/g, " ")}</TableCell>
                     <TableCell className="capitalize">{pool.chain}</TableCell>
                     <TableCell className="text-right font-mono">
@@ -130,14 +140,44 @@ export default function Home() {
         </CardContent>
       </Card>
       
-      <div className="mt-16 text-center bg-muted/50 rounded-lg p-8 border">
+      {/* Painted Door Waitlist Prompt */}
+      <div className="mt-16 text-center bg-muted/50 rounded-lg p-8 border max-w-2xl mx-auto">
         <h3 className="text-2xl font-semibold mb-2">Need Institutional-Grade Data?</h3>
         <p className="text-muted-foreground mb-6">
           Get custom AUM filters, wallet tracking, and historical yield spreads vs. US Treasury Bills.
         </p>
-        <button className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 rounded-md font-medium">
-          Join Blockdive Pro Waitlist
-        </button>
+        
+        {/* Email Capture Form */}
+        <form 
+          action={handleWaitlistSubmit}
+          className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+        >
+          <input 
+            type="email" 
+            name="email"
+            placeholder="Enter your email" 
+            required
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 flex-1"
+          />
+          <button 
+            type="submit"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 rounded-md font-medium whitespace-nowrap"
+          >
+            Join Waitlist
+          </button>
+        </form>
+
+        {/* Feedback Messages */}
+        {status === "success" && (
+          <p className="mt-4 text-sm text-emerald-600 dark:text-emerald-400 font-medium">
+            You're on the list! We'll notify you when the Pro beta opens.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="mt-4 text-sm text-red-600 font-medium">
+            Something went wrong. Please try again.
+          </p>
+        )}
       </div>
     </main>
   );
