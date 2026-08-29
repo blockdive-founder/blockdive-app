@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ProPreview } from "@/components/pro-preview";
 import { joinWaitlist } from "./actions";
 
 interface Pool {
@@ -35,7 +36,7 @@ export default function Home() {
         
         const data = await res.json();
 
-        // Use lowercase keywords for flexible matching against DefiLlama's IDs
+        // Target institutional and tokenized treasury protocols
         const targetKeywords = [
           "ondo", 
           "blackrock", 
@@ -47,7 +48,6 @@ export default function Home() {
           "backed" 
         ];
 
-        // Filter by checking if the lowercase project name contains our keywords
         const rwaPools: Pool[] = data.data
           .filter((pool: Pool) => {
             const projectName = pool.project.toLowerCase();
@@ -84,6 +84,7 @@ export default function Home() {
 
   return (
     <main className="container mx-auto py-12 px-4 max-w-5xl">
+      {/* Header */}
       <div className="mb-10 text-center space-y-4">
         <h1 className="text-4xl font-bold tracking-tight">The Front Page of Tokenized Treasuries</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -91,6 +92,7 @@ export default function Home() {
         </p>
       </div>
 
+      {/* Live Data Table */}
       <Card>
         <CardHeader>
           <CardTitle>Global RWA Leaderboard</CardTitle>
@@ -140,45 +142,8 @@ export default function Home() {
         </CardContent>
       </Card>
       
-      {/* Painted Door Waitlist Prompt */}
-      <div className="mt-16 text-center bg-muted/50 rounded-lg p-8 border max-w-2xl mx-auto">
-        <h3 className="text-2xl font-semibold mb-2">Need Institutional-Grade Data?</h3>
-        <p className="text-muted-foreground mb-6">
-          Get custom AUM filters, wallet tracking, and historical yield spreads vs. US Treasury Bills.
-        </p>
-        
-        {/* Email Capture Form */}
-        <form 
-          action={handleWaitlistSubmit}
-          className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-        >
-          <input 
-            type="email" 
-            name="email"
-            placeholder="Enter your email" 
-            required
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 flex-1"
-          />
-          <button 
-            type="submit"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 rounded-md font-medium whitespace-nowrap"
-          >
-            Join Waitlist
-          </button>
-        </form>
-
-        {/* Feedback Messages */}
-        {status === "success" && (
-          <p className="mt-4 text-sm text-emerald-600 dark:text-emerald-400 font-medium">
-            You're on the list! We'll notify you when the Pro beta opens.
-          </p>
-        )}
-        {status === "error" && (
-          <p className="mt-4 text-sm text-red-600 font-medium">
-            Something went wrong. Please try again.
-          </p>
-        )}
-      </div>
+      {/* Pro Preview & Painted Door Waitlist Component */}
+      <ProPreview status={status} onSubmit={handleWaitlistSubmit} />
     </main>
   );
 }
