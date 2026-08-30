@@ -21,7 +21,7 @@ const mockChartData = [
 
 export function ProPreview({ status, onSubmit }: ProPreviewProps) {
   return (
-    <div className="relative mt-16 mb-8 max-w-5xl mx-auto">
+    <div id="waitlist-section" className="relative mt-16 mb-8 max-w-5xl mx-auto">
       {/* Blurred Overlay with Email Capture Form */}
       <div className="absolute inset-0 z-10 bg-background/50 backdrop-blur-[5px] rounded-xl flex flex-col items-center justify-center border border-border/60 p-4">
         <div className="bg-card/95 backdrop-blur-md p-8 rounded-xl border shadow-2xl flex flex-col items-center text-center max-w-lg w-full">
@@ -35,6 +35,7 @@ export function ProPreview({ status, onSubmit }: ProPreviewProps) {
 
           <form action={onSubmit} className="flex flex-col sm:flex-row gap-3 w-full max-w-md">
             <input 
+              id="waitlist-email"
               type="email" 
               name="email"
               placeholder="Enter your work email" 

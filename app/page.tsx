@@ -44,7 +44,7 @@ export default function Home() {
           "ondo", "blackrock", "franklin", "securitize", 
           "hashnote", "openeden", "maple", "backed"
         ];
-
+        
         const rwaPools: Pool[] = data.data
           .filter((pool: Pool) => {
             const projectName = pool.project.toLowerCase();
@@ -90,15 +90,15 @@ export default function Home() {
 
   return (
     <main className="container mx-auto py-12 px-4 max-w-5xl">
-      {/* Brand Header */}
-      <div className="mb-10 text-center space-y-4 flex flex-col items-center">
-        <h1 className="text-4xl font-bold tracking-tight">Institutional Tokenized Real World Assets (RWAs)</h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+      {/* 1. Hero Header */}
+      <div className="mb-10 text-center space-y-3 pt-2 flex flex-col items-center">
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">Institutional Tokenized Real World Assets (RWAs)</h1>
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           Track real-world yields across BlackRock, Ondo, and Franklin Templeton. See where smart money is parking on-chain cash.
         </p>
       </div>
 
-      {/* Top-Level Market Aggregate Counters */}
+      {/* 2. Top-Level Market Aggregate Counters */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
         <Card className="bg-muted/30 border-muted shadow-none">
           <CardContent className="p-6 flex flex-col gap-1">
@@ -134,7 +134,7 @@ export default function Home() {
         </Card>
       </div>
 
-      {/* Live Data Table */}
+      {/* 3. Live Data Table */}
       <Card>
         <CardHeader>
           <CardTitle>Global RWA Leaderboard</CardTitle>
@@ -205,8 +205,10 @@ export default function Home() {
         </CardContent>
       </Card>
       
-      {/* Pro Preview Component */}
-      <ProPreview status={status} onSubmit={handleWaitlistSubmit} />
+      {/* 4. Pro Preview Component */}
+      <div id="pro-preview-section">
+        <ProPreview status={status} onSubmit={handleWaitlistSubmit} />
+      </div>
     </main>
   );
 }
