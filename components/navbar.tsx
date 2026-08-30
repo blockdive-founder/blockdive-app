@@ -6,9 +6,18 @@ import { Button } from "@/components/ui/button";
 
 export function Navbar() {
   const scrollToWaitlist = () => {
-    const el = document.getElementById("waitlist-section");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById("waitlist-section");
+    const input = document.getElementById("waitlist-email") as HTMLInputElement;
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => input?.focus(), 500);
+    }
+  };
+
+  const scrollToPreview = () => {
+    const section = document.getElementById("pro-preview-section");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -34,7 +43,7 @@ export function Navbar() {
             variant="ghost"
             size="sm"
             className="text-xs font-medium text-muted-foreground hover:text-foreground hidden sm:inline-flex"
-            onClick={scrollToWaitlist}
+            onClick={scrollToPreview}
           >
             Pro Beta
           </Button>
