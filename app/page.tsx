@@ -13,6 +13,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { ProPreview } from "@/components/pro-preview";
 import { joinWaitlist } from "./actions";
+import Image from "next/image";
 
 interface Pool {
   pool: string;
@@ -85,7 +86,18 @@ export default function Home() {
   return (
     <main className="container mx-auto py-12 px-4 max-w-5xl">
       {/* Header */}
-      <div className="mb-10 text-center space-y-4">
+      <div className="mb-10 text-center space-y-4 flex flex-col items-center">
+        <div className="flex items-center gap-3">
+          <Image
+          src="/logo.png"
+          alt="Blockdive Logo"
+          width={40}
+          height={40}
+          className="rounded-lg"
+          priority
+          />
+          <span className="text-2xl font-bold tracking-tight">BLOCKDIVE</span>
+        </div>
         <h1 className="text-4xl font-bold tracking-tight">The Front Page of Tokenized Treasuries</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
           Track real-world yields across BlackRock, Ondo, and Franklin Templeton. See where smart money is parking on-chain cash.
