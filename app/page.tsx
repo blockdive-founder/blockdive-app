@@ -92,9 +92,6 @@ export default function Home() {
     <main className="container mx-auto py-12 px-4 max-w-5xl">
       {/* Brand Header */}
       <div className="mb-10 text-center space-y-4 flex flex-col items-center">
-        <div id="waitlist-section">
-          <ProPreview status={status} onSubmit={handleWaitlistSubmit} />
-        </div>
         <h1 className="text-4xl font-bold tracking-tight">Institutional Tokenized Real World Assets (RWAs)</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
           Track real-world yields across BlackRock, Ondo, and Franklin Templeton. See where smart money is parking on-chain cash.
