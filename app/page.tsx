@@ -139,7 +139,7 @@ export default function Home() {
               <TrendingUp className="h-4 w-4" />
               <span className="text-xs font-semibold uppercase tracking-wider">30-Day Net Inflows</span>
             </div>
-            <span className="text-3xl font-bold tracking-tight">+$415M</span>
+            <span className="text-3xl text-emerald-500 dark:text-emerald-400 font-bold tracking-tight">+$415M</span>
             <span className="text-xs text-muted-foreground mt-1">Institutional cash sweeps</span>
           </CardContent>
         </Card>
