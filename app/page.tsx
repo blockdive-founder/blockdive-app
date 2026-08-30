@@ -103,7 +103,7 @@ export default function Home() {
           />
           <span className="text-2xl font-bold tracking-tight">BLOCKDIVE</span>
         </div>
-        <h1 className="text-4xl font-bold tracking-tight">The Front Page of Tokenized Treasuries</h1>
+        <h1 className="text-4xl font-bold tracking-tight">Institutional Tokenized Real World Assets (RWAs)</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
           Track real-world yields across BlackRock, Ondo, and Franklin Templeton. See where smart money is parking on-chain cash.
         </p>
